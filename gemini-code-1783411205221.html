@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faizan. | Motion Designer & Video Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg:       #dce8f5;
+  --bg2:      #cfdced;
+  --surface:  rgba(255,255,255,0.55);
+  --surface2: rgba(255,255,255,0.75);
+  --blue:     #2d3fe0;
+  --blue2:    #4a5cf5;
+  --ink:      #0f1117;
+  --muted:    #5a6278;
+  --border:   rgba(255,255,255,0.6);
+  --pill-bg:  rgba(45,63,224,0.1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 56px;
+  background: rgba(220,232,245,0.8);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255,255,255,0.4);
+}
+.logo {
+  font-size: 28px; 
+  font-weight: 800; letter-spacing: -0.03em;
+  color: var(--ink); text-decoration: none;
+}
+.logo span { color: var(--blue); }
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a {
+  font-size: 14px; font-weight: 500; color: var(--muted);
+  text-decoration: none; transition: color 0.18s;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-btn {
+  background: var(--blue); color: #fff;
+  padding: 10px 22px; border-radius: 10px;
+  font-size: 13px; font-weight: 700;
+  text-decoration: none; transition: background 0.18s;
+  white-space: nowrap;
+}
+.nav-btn:hover { background: var(--blue2); }
+
+/* ── HERO ── */
+.hero {
+  text-align: center;
+  padding: 100px 24px 80px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+.hero-pill {
+  display: inline-block;
+  background: rgba(45,63,224,0.12);
+  color: var(--blue);
+  font-size: 12px; font-weight: 600;
+  padding: 6px 16px; border-radius: 999px;
+  letter-spacing: 0.02em;
+  margin-bottom: 28px;
+  border: 1px solid rgba(45,63,224,0.2);
+}
+.hero h1 {
+  font-size: clamp(44px, 7vw, 80px);
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  margin-bottom: 22px;
+}
+.hero h1 .accent { color: var(--blue); }
+.hero-sub {
+  font-size: 17px; color: var(--muted); line-height: 1.65;
+  max-width: 520px; margin: 0 auto 40px;
+}
+.hero-btns {
+  display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+  margin-bottom: 64px;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--blue); color: #fff;
+  padding: 14px 28px; border-radius: 12px;
+  font-size: 14px; font-weight: 700;
+  text-decoration: none; transition: all 0.18s;
+}
+.btn-primary:hover { background: var(--blue2); transform: translateY(-2px); }
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--surface2); color: var(--ink);
+  padding: 14px 28px; border-radius: 12px;
+  font-size: 14px; font-weight: 600;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.7);
+  transition: all 0.18s;
+  backdrop-filter: blur(8px);
+}
+.btn-outline:hover { background: #fff; transform: translateY(-2px); }
+
+/* stats row */
+.hero-stats {
+  display: flex; justify-content: center; gap: 60px; flex-wrap: wrap;
+}
+.stat-item { text-align: center; }
+.stat-num {
+  font-size: 36px; font-weight: 900;
+  letter-spacing: -0.04em; color: var(--ink);
+  line-height: 1; margin-bottom: 4px;
+}
+.stat-lbl { font-size: 12px; color: var(--muted); font-weight: 500; }
+
+/* ── SECTION COMMONS ── */
+.section {
+  padding: 80px 56px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.section-pill {
+  display: inline-block;
+  background: rgba(45,63,224,0.1);
+  color: var(--blue);
+  font-size: 12px; font-weight: 600;
+  padding: 5px 14px; border-radius: 999px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(45,63,224,0.15);
+}
+.section-title {
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 900; letter-spacing: -0.04em;
+  color: var(--ink); margin-bottom: 12px;
+  line-height: 1.05;
+}
+.section-title .accent { color: var(--blue); }
+.section-sub { font-size: 15px; color: var(--muted); margin-bottom: 48px; }
+.section-center { text-align: center; }
+
+/* ── WORK CARDS ── */
+.work-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+}
+.work-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px 28px;
+  display: flex; flex-direction: column; gap: 16px;
+  text-decoration: none; color: inherit;
+  backdrop-filter: blur(12px);
+  transition: all 0.2s;
+}
+.work-card:hover { background: var(--surface2); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(45,63,224,0.12); }
+.card-icon {
+  width: 48px; height: 48px;
+  background: rgba(255,255,255,0.8);
+  border-radius: 12px; border: 1px solid rgba(255,255,255,0.9);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+}
+.card-title { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+.card-desc { font-size: 13px; color: var(--muted); line-height: 1.65; flex: 1; }
+.card-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--blue); color: #fff;
+  padding: 11px 20px; border-radius: 10px;
+  font-size: 12px; font-weight: 700;
+  text-decoration: none; width: fit-content;
+  transition: background 0.18s;
+}
+.card-btn:hover { background: var(--blue2); }
+
+/* ── SERVICES GRID ── */
+.services-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+}
+.service-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px 28px;
+  backdrop-filter: blur(12px);
+  transition: all 0.2s;
+}
+.service-card:hover { background: #fff; transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+.service-icon {
+  width: 44px; height: 44px;
+  background: rgba(45,63,224,0.1);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(45,63,224,0.15);
+}
+.service-title { font-size: 17px; font-weight: 800; color: var(--ink); margin-bottom: 10px; letter-spacing: -0.02em; }
+.service-desc { font-size: 13px; color: var(--muted); line-height: 1.65; margin-bottom: 16px; }
+.service-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.stag {
+  font-size: 11px; font-weight: 500;
+  color: var(--muted);
+  background: rgba(0,0,0,0.06);
+  padding: 4px 10px; border-radius: 999px;
+}
+
+/* ── TESTIMONIALS ── */
+.testi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 36px; }
+.testi-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px 28px;
+  backdrop-filter: blur(12px);
+}
+.testi-quote { font-size: 28px; color: rgba(45,63,224,0.3); margin-bottom: 16px; line-height: 1; }
+.testi-text { font-size: 14px; color: var(--ink); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+.stars { font-size: 14px; color: var(--blue); margin-bottom: 12px; letter-spacing: 2px; }
+.testi-name { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+.testi-role { font-size: 12px; color: var(--muted); }
+
+/* ── PRICING ── */
+.pricing-banner {
+  background: var(--surface);
+  border: 1.5px solid rgba(45,63,224,0.25);
+  border-radius: 20px;
+  padding: 32px 36px;
+  display: flex; align-items: center; gap: 24px;
+  margin-bottom: 36px;
+  backdrop-filter: blur(12px);
+  flex-wrap: wrap;
+}
+.pricing-banner-icon {
+  width: 52px; height: 52px; flex-shrink: 0;
+  background: rgba(45,63,224,0.1); border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; border: 1px solid rgba(45,63,224,0.15);
+}
+.pricing-banner-text { flex: 1; }
+.pricing-banner-text h3 { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+.pricing-banner-text h3 .accent { color: var(--blue); }
+.pricing-banner-text p { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 10px; }
+.pricing-meta { display: flex; gap: 20px; font-size: 12px; color: var(--muted); font-weight: 500; }
+.pricing-meta span { display: flex; align-items: center; gap: 5px; }
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.price-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px 28px;
+  text-align: center;
+  backdrop-filter: blur(12px);
+  position: relative;
+  transition: all 0.2s;
+}
+.price-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+.price-card.popular {
+  border-color: var(--blue);
+  background: #fff;
+}
+.popular-badge {
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  background: var(--blue); color: #fff;
+  font-size: 11px; font-weight: 700;
+  padding: 5px 14px; border-radius: 999px;
+  white-space: nowrap;
+}
+.price-tier { font-size: 18px; font-weight: 800; color: var(--ink); margin-bottom: 4px; letter-spacing: -0.02em; }
+.price-desc { font-size: 12px; color: var(--muted); margin-bottom: 20px; }
+.price-amount { font-size: 28px; font-weight: 900; color: var(--blue); letter-spacing: -0.04em; margin-bottom: 20px; line-height: 1; }
+.price-unit { font-size: 12px; font-weight: 500; color: var(--muted); }
+.price-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; padding: 12px;
+  border-radius: 10px; font-size: 13px; font-weight: 700;
+  text-decoration: none; transition: all 0.18s;
+}
+.price-btn-plain { background: rgba(0,0,0,0.06); color: var(--ink); }
+.price-btn-plain:hover { background: rgba(0,0,0,0.1); }
+.price-btn-blue { background: var(--blue); color: #fff; }
+.price-btn-blue:hover { background: var(--blue2); }
+
+/* ── CONTACT ── */
+.contact-wrap {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 56px 48px;
+  backdrop-filter: blur(12px);
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 60px; align-items: center;
+}
+.contact-h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 900; letter-spacing: -0.04em; margin-bottom: 14px; line-height: 1.05; }
+.contact-h2 .accent { color: var(--blue); }
+.contact-note { font-size: 14px; color: var(--muted); line-height: 1.7; }
+.contact-links { display: flex; flex-direction: column; gap: 12px; }
+.contact-link {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 22px;
+  text-decoration: none; color: inherit;
+  transition: all 0.18s;
+  backdrop-filter: blur(8px);
+  gap: 12px;
+}
+.contact-link:hover { background: #fff; transform: translateX(4px); box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+.contact-link:hover .cl-arrow { color: var(--blue); }
+.cl-inner { display: flex; flex-direction: column; gap: 2px; }
+.cl-type { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.cl-val { font-size: 14px; font-weight: 700; color: var(--ink); }
+.cl-arrow { font-size: 16px; color: var(--muted); transition: color 0.18s; }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid rgba(255,255,255,0.4);
+  padding: 28px 56px;
+  display: flex; justify-content: space-between; align-items: center;
+  max-width: 1200px; margin: 0 auto;
+}
+.footer-logo { font-size: 16px; font-weight: 800; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
+.footer-logo span { color: var(--blue); }
+.footer-copy { font-size: 12px; color: var(--muted); }
+
+/* ── FADE IN ── */
+.fade { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.fade.in { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 14px 20px; }
+  .nav-links { display: none; }
+  .section { padding: 56px 20px; }
+  .work-grid, .services-grid { grid-template-columns: 1fr; }
+  .testi-grid { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .contact-wrap { grid-template-columns: 1fr; padding: 36px 24px; gap: 32px; }
+  footer { flex-direction: column; gap: 8px; padding: 20px; text-align: center; }
+  .hero { padding: 60px 20px 56px; }
+  .hero-stats { gap: 32px; }
+  .pricing-banner { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">Faizan<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <!-- Updated WhatsApp Link -->
+  <a class="nav-btn" href="https://wa.me/923207456114" target="_blank">Get Started</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero fade">
+  <div class="hero-pill">Motion Designer &amp; Video Editor</div>
+  <h1>Content That<br><span class="accent">Actually Converts</span></h1>
+  <p class="hero-sub">Short-form content that stops the scroll. Cinematic edits for real estate, brands, and creators. High-impact reels that get you noticed.</p>
+  <div class="hero-btns">
+    <!-- Updated WhatsApp Link -->
+    <a class="btn-primary" href="https://wa.me/923207456114" target="_blank">Start a Project →</a>
+    <a class="btn-outline" href="#work">View My Work</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">20+</div>
+      <div class="stat-lbl">Projects Done</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3+</div>
+      <div class="stat-lbl">Niches</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100%</div>
+      <div class="stat-lbl">Satisfaction</div>
+    </div>
+  </div>
+</div>
+
+<!-- WORK -->
+<div class="section" id="work">
+  <div class="section-center fade">
+    <div class="section-pill">Portfolio</div>
+    <h2 class="section-title">My <span class="accent">Work</span></h2>
+    <p class="section-sub">Video edits that get results — click to watch</p>
+  </div>
+  <div class="work-grid fade">
+    <div class="work-card" style="cursor:default;">
+      <div class="card-icon">🎙️</div>
+      <div class="card-title">Talking Head Videos</div>
+      <div class="card-desc">High-impact creator edits with punchy pacing, SFX, captions, and motion overlays that hook from second one.</div>
+      <a class="card-btn" href="https://drive.google.com/drive/folders/1EZPGA3CSUP7AbCMD2NaoRhy5vdzhdvei?usp=drive_link" target="_blank">▷ Watch Videos</a>
+    </div>
+    <div class="work-card" style="cursor:default;">
+      <div class="card-icon">🏠</div>
+      <div class="card-title">Real Estate Videos</div>
+      <div class="card-desc">Cinematic property showcases with smooth transitions, speed ramps, and color grading that sell listings.</div>
+      <a class="card-btn" href="https://drive.google.com/drive/folders/1dyDOUiz-N97jgbjyaQ492rYQAEm3P-pP?usp=drive_link" target="_blank">▷ Watch Videos</a>
+    </div>
+    <div class="work-card" style="cursor:default;">
+      <div class="card-icon">🎨</div>
+      <div class="card-title">Graphic Designs</div>
+      <div class="card-desc">Motion graphics, thumbnails, and brand visuals that make your content instantly recognisable.</div>
+      <a class="card-btn" href="https://drive.google.com/drive/folders/1f7ELs35qahB1SJCfaFfvjE7XWOtmaEEK?usp=drive_link" target="_blank">▷ View Designs</a>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<div class="section" id="services" style="padding-top: 20px;">
+  <div class="section-center fade">
+    <div class="section-pill">Services</div>
+    <h2 class="section-title">What I <span class="accent">Create</span></h2>
+    <p class="section-sub">Specialised video editing that converts viewers into clients</p>
+  </div>
+  <div class="services-grid fade">
+    <div class="service-card">
+      <div class="service-icon">🏡</div>
+      <div class="service-title">Real Estate Videos</div>
+      <div class="service-desc">Cinematic property walkthroughs with smooth cuts, colour grading, and text overlays built to impress buyers.</div>
+      <div class="service-tags"><span class="stag">Cinematic</span><span class="stag">Color Grade</span><span class="stag">Transitions</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📱</div>
+      <div class="service-title">Short-Form Reels</div>
+      <div class="service-desc">Scroll-stopping 15–60 sec content for Instagram and TikTok. Hook in the first 2 seconds, retain till the end.</div>
+      <div class="service-tags"><span class="stag">Reels</span><span class="stag">TikTok</span><span class="stag">Daily Content</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎬</div>
+      <div class="service-title">Talking Head Edits</div>
+      <div class="service-desc">Creator-style edits with captions, SFX, motion overlays, and tight pacing — for coaches, doctors, and brands.</div>
+      <div class="service-tags"><span class="stag">Captions</span><span class="stag">SFX</span><span class="stag">Motion</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✨</div>
+      <div class="service-title">Motion Graphics</div>
+      <div class="service-desc">After Effects animations, kinetic typography, and visual effects that make your videos stand out.</div>
+      <div class="service-tags"><span class="stag">After Effects</span><span class="stag">Typography</span><span class="stag">VFX</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <div class="service-title">Sales Videos</div>
+      <div class="service-desc">High-converting video ads and promos for medical, dental, and service businesses. Strong hooks, clear CTAs.</div>
+      <div class="service-tags"><span class="stag">Ads</span><span class="stag">CTA</span><span class="stag">Conversion</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎨</div>
+      <div class="service-title">Graphic Design</div>
+      <div class="service-desc">Thumbnails, social media visuals, and brand assets designed to carry a consistent identity across platforms.</div>
+      <div class="service-tags"><span class="stag">Thumbnails</span><span class="stag">Brand</span><span class="stag">Social</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="section" style="padding-top: 20px;">
+  <div class="section-center fade">
+    <div class="section-pill">Testimonials</div>
+    <h2 class="section-title">What Clients <span class="accent">Say</span></h2>
+    <p class="section-sub">Real feedback from satisfied clients</p>
+  </div>
+  <div class="testi-grid fade">
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">"Faizan's edits completely transformed our property listings. The cinematic quality helped us close deals significantly faster. Clients are always impressed."</p>
+      <div class="stars">★★★★★</div>
+      <div class="testi-name">Ahmed Raza</div>
+      <div class="testi-role">Real Estate Agency, Karachi</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">"Professional, creative, and reliable. The motion graphics Faizan adds are absolutely stunning. Our brand image has elevated significantly since working with him."</p>
+      <div class="stars">★★★★★</div>
+      <div class="testi-name">Dr. Sara K.</div>
+      <div class="testi-role">Dental Clinic, Lahore</div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<div class="section" id="pricing" style="padding-top: 20px;">
+  <div class="section-center fade">
+    <div class="section-pill">Packages</div>
+    <h2 class="section-title">Simple <span class="accent">Pricing</span></h2>
+    <p class="section-sub">Transparent pricing per edit</p>
+  </div>
+  <div class="fade">
+    <div class="pricing-banner">
+      <div class="pricing-banner-icon">🤝</div>
+      <div class="pricing-banner-text">
+        <h3>Budget Friendly? <span class="accent">No Problem!</span></h3>
+        <p>These prices are <strong>100% negotiable</strong> — just for reference! Every project is unique, so let's discuss your requirements and find the perfect package that works for you.</p>
+        <div class="pricing-meta">
+          <span>⏰ Quick Turnaround</span>
+          <span>💬 Fast Response</span>
+          <span>♾️ Unlimited Revisions</span>
+        </div>
+      </div>
+      <!-- Updated WhatsApp Link -->
+      <a class="btn-primary" href="https://wa.me/923207456114" target="_blank" style="flex-shrink:0;">💬 Get Custom Quote</a>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-tier">Basic</div>
+        <div class="price-desc">Simple edits &amp; reels</div>
+        <div class="price-amount">Let's Talk!<br><span class="price-unit">Negotiable</span></div>
+        <!-- Updated WhatsApp Link -->
+        <a class="price-btn price-btn-plain" href="https://wa.me/923207456114" target="_blank">💬 Get Started</a>
+      </div>
+      <div class="price-card popular">
+        <div class="popular-badge">✦ Most Popular</div>
+        <div class="price-tier">Standard</div>
+        <div class="price-desc">Motion graphics &amp; full edits</div>
+        <div class="price-amount">Let's Talk!<br><span class="price-unit">Negotiable</span></div>
+        <!-- Updated WhatsApp Link -->
+        <a class="price-btn price-btn-blue" href="https://wa.me/923207456114" target="_blank">💬 Get Started</a>
+      </div>
+      <div class="price-card">
+        <div class="price-tier">Premium</div>
+        <div class="price-desc">Cinematic production</div>
+        <div class="price-amount">Let's Talk!<br><span class="price-unit">Negotiable</span></div>
+        <!-- Updated WhatsApp Link -->
+        <a class="price-btn price-btn-plain" href="https://wa.me/923207456114" target="_blank">💬 Get Started</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="section" id="contact" style="padding-top: 20px; padding-bottom: 60px;">
+  <div class="contact-wrap fade">
+    <div>
+      <h2 class="contact-h2">Let's Make <span class="accent">Great</span> Content.</h2>
+      <p class="contact-note">Have a project in mind? Reach out via WhatsApp, Instagram, or email — I'll get back to you fast. WhatsApp is the quickest way to reach me.</p>
+    </div>
+    <div class="contact-links">
+      <!-- Updated WhatsApp Link & Display Text -->
+      <a class="contact-link" href="https://wa.me/923207456114" target="_blank" rel="noopener">
+        <div class="cl-inner">
+          <span class="cl-type">WhatsApp — Fastest</span>
+          <span class="cl-val">+92 320 7456114</span>
+        </div>
+        <span class="cl-arrow">↗</span>
+      </a>
+      <a class="contact-link" href="mailto:faizananimates@gmail.com">
+        <div class="cl-inner">
+          <span class="cl-type">Email</span>
+          <span class="cl-val">faizananimates@gmail.com</span>
+        </div>
+        <span class="cl-arrow">↗</span>
+      </a>
+      <a class="contact-link" href="https://www.instagram.com/faizan_visuals_?igsh=MWNldXRsaTNxcnJ6OA==" target="_blank" rel="noopener">
+        <div class="cl-inner">
+          <span class="cl-type">Instagram</span>
+          <span class="cl-val">@faizan_visuals_</span>
+        </div>
+        <span class="cl-arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <a class="footer-logo" href="#">Faizan<span>.</span></a>
+  <span class="footer-copy">© 2025 · Motion Designer &amp; Video Editor</span>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      // stagger children
+      const kids = e.target.children;
+      Array.from(kids).forEach((k, i) => {
+        k.style.transitionDelay = (i * 0.08) + 's';
+      });
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
